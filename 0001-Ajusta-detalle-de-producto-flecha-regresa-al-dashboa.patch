@@ -1,0 +1,71 @@
+From 2f52d11864d8a3e3c74962ab9a8e335316aa2a68 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 10 Nov 2026 13:31:40 -0600
+Subject: [PATCH] =?UTF-8?q?Ajusta=20detalle=20de=20producto:=20flecha=20re?=
+ =?UTF-8?q?gresa=20al=20dashboard=20y=20reduce=20tama=C3=B1os=20de=20t?=
+ =?UTF-8?q?=C3=ADtulo=20y=20precio?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TrzbZjnnRwZuGPHjzkpdfg
+---
+ app/(protected)/product-detail.tsx | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
+
+diff --git a/app/(protected)/product-detail.tsx b/app/(protected)/product-detail.tsx
+index ced1ea5..f9676d4 100644
+--- a/app/(protected)/product-detail.tsx
++++ b/app/(protected)/product-detail.tsx
+@@ -30,12 +30,10 @@ export default function ProductDetailScreen() {
+     ((product.regularPrice - product.offerPrice) / product.regularPrice) * 100
+   );
+ 
++  // Siempre regresa a la lista de productos (igual que las demás pantallas).
++  // router.back() dependía del historial del drawer y terminaba en el perfil.
+   const handleBack = () => {
+-    if (router.canGoBack()) {
+-      router.back();
+-    } else {
+-      router.replace("/(protected)/dashboard");
+-    }
++    router.replace("/(protected)/dashboard");
+   };
+ 
+   return (
+@@ -268,8 +266,8 @@ const styles = StyleSheet.create({
+     color: "#4B5C8A",
+   },
+   title: {
+-    fontSize: 30,
+-    lineHeight: 38,
++    fontSize: 22,
++    lineHeight: 28,
+     fontWeight: "bold",
+     color: "#111827",
+     marginTop: 8,
+@@ -286,16 +284,16 @@ const styles = StyleSheet.create({
+     borderWidth: 1,
+     borderColor: "#E5E7EB",
+     borderRadius: 18,
+-    paddingHorizontal: 24,
+-    paddingVertical: 18,
++    paddingHorizontal: 20,
++    paddingVertical: 14,
+   },
+   offerPrice: {
+-    fontSize: 44,
++    fontSize: 30,
+     fontWeight: "bold",
+     color: GREEN,
+   },
+   regularPrice: {
+-    fontSize: 20,
++    fontSize: 15,
+     color: "#6B7280",
+     textDecorationLine: "line-through",
+   },
+-- 
+2.43.0
+

@@ -1,6 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import Drawer from "expo-router/drawer";
+import { useState } from "react";
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -14,7 +15,48 @@ const MOCK_PRODUCT = {
   stock: 18,
   isOfficial: true,
   shippingLabel: "Envío Motorizado Hoy",
+  // Hardcodeado hasta que se consuma el servicio.
+  descriptionIntro: "El teclado inalámbrico de alto rendimiento ",
+  descriptionHighlight: "ShopEase Pro RGB",
+  descriptionRest:
+    " combina una estética minimalista con la máxima durabilidad y respuesta táctil para profesionales y gamers.",
+  descriptionExtra:
+    "Equipado con un chasis de aluminio pulido anodizado CNC, amortiguación interna de silicona EVA de doble capa para suprimir resonancias, y un dial rotativo multifunción para volumen y brillo.",
+  specs: [
+    { label: "Distribución", value: "75% Compacta (82 Teclas)" },
+    { label: "Keycaps", value: "PBT Doble Inyección OEM" },
+    { label: "Tasa de Sondeo", value: "1000Hz (2.4Ghz y Cable)" },
+    { label: "Capacidad de Batería", value: "4000 mAh Li-ion" },
+    { label: "Peso", value: "860 gramos" },
+  ],
 };
+
+function SectionCard({
+  title,
+  openIcon,
+  children,
+}: {
+  title: string;
+  openIcon: "chevron-up" | "chevron-down";
+  children: React.ReactNode;
+}) {
+  const [isOpen, setIsOpen] = useState(true);
+  const closedIcon = openIcon === "chevron-up" ? "chevron-down" : "chevron-up";
+
+  return (
+    <View style={styles.sectionCard}>
+      <TouchableOpacity
+        style={styles.sectionHeader}
+        onPress={() => setIsOpen((value) => !value)}
+        activeOpacity={0.7}
+      >
+        <Text style={styles.sectionTitle}>{title}</Text>
+        <Ionicons name={isOpen ? openIcon : closedIcon} size={20} color="#6B7280" />
+      </TouchableOpacity>
+      {isOpen && <View style={styles.sectionBody}>{children}</View>}
+    </View>
+  );
+}
 
 export default function ProductDetailScreen() {
   const router = useRouter();
@@ -100,6 +142,29 @@ export default function ProductDetailScreen() {
             <Text style={styles.offerPrice}>${product.offerPrice.toFixed(2)}</Text>
             <Text style={styles.regularPrice}>${product.regularPrice.toFixed(2)}</Text>
           </View>
+        </View>
+
+        {/* DESCRIPCIÓN Y FICHA TÉCNICA */}
+        <View style={styles.sectionsWrapper}>
+          <SectionCard title="Descripción del Producto" openIcon="chevron-down">
+            <Text style={styles.paragraph}>
+              {product.descriptionIntro}
+              <Text style={styles.paragraphBold}>{product.descriptionHighlight}</Text>
+              {product.descriptionRest}
+            </Text>
+            <Text style={[styles.paragraph, styles.paragraphSpaced]}>
+              {product.descriptionExtra}
+            </Text>
+          </SectionCard>
+
+          <SectionCard title="Ficha Técnica Completa" openIcon="chevron-up">
+            {product.specs.map((spec) => (
+              <View key={spec.label} style={styles.specRow}>
+                <Text style={styles.specLabel}>{spec.label}</Text>
+                <Text style={styles.specValue}>{spec.value}</Text>
+              </View>
+            ))}
+          </SectionCard>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -290,5 +355,63 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: "#6B7280",
     textDecorationLine: "line-through",
+  },
+
+  /* DESCRIPCIÓN Y FICHA TÉCNICA */
+  sectionsWrapper: {
+    paddingHorizontal: 16,
+    paddingTop: 16,
+    gap: 16,
+  },
+  sectionCard: {
+    backgroundColor: "#FFF",
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 18,
+    paddingHorizontal: 20,
+    paddingVertical: 18,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: "#111827",
+  },
+  sectionBody: {
+    marginTop: 14,
+  },
+  paragraph: {
+    fontSize: 14,
+    lineHeight: 22,
+    color: "#374151",
+  },
+  paragraphBold: {
+    fontWeight: "bold",
+    color: "#111827",
+  },
+  paragraphSpaced: {
+    marginTop: 12,
+  },
+  specRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingVertical: 8,
+  },
+  specLabel: {
+    fontSize: 14,
+    color: "#6B7280",
+  },
+  specValue: {
+    fontSize: 14,
+    fontWeight: "600",
+    color: "#111827",
+    flexShrink: 1,
+    textAlign: "right",
+    marginLeft: 12,
   },
 });
